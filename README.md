@@ -241,6 +241,7 @@ Class | Method | HTTP request | Description
  - [Group](docs/Group.md)
  - [GuestLinkError](docs/GuestLinkError.md)
  - [GuestLinkRenewRequest](docs/GuestLinkRenewRequest.md)
+ - [GuestLinkRenewResponse](docs/GuestLinkRenewResponse.md)
  - [GuestLinkSessionResponse](docs/GuestLinkSessionResponse.md)
  - [GuestLinkVerifyPinRequest](docs/GuestLinkVerifyPinRequest.md)
  - [GuestLinkVerifyTokenRequest](docs/GuestLinkVerifyTokenRequest.md)

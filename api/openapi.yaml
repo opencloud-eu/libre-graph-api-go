@@ -365,10 +365,22 @@ paths:
         required: true
       responses:
         "200":
-          description: Success. The response has an empty body. When a valid session
-            authorized the renewal the renewed nonce is returned in the Set-Cookie
-            header and must be sent back to the verify pin endpoint; a silent renewal
-            (no session) sets no cookie.
+          content:
+            application/json:
+              examples:
+                with pin:
+                  value:
+                    withPin: true
+                without pin:
+                  value:
+                    withPin: false
+              schema:
+                $ref: "#/components/schemas/guestLinkRenewResponse"
+          description: Success. The response body reports whether the renewal email
+            contains a PIN (`withPin` is true only when a valid session authorized
+            the renewal). When a valid session authorized the renewal the renewed
+            nonce is also returned in the Set-Cookie header and must be sent back
+            to the verify pin endpoint; a silent renewal (no session) sets no cookie.
           headers:
             Set-Cookie:
               description: "When a valid session authorized the renewal, sets the\
@@ -6583,6 +6595,21 @@ components:
           type: string
       required:
       - permissionId
+      type: object
+    guestLinkRenewResponse:
+      description: "Response body of a successful guest link renewal. `withPin` is\
+        \ true exactly when the renewal email contains a PIN, which is the case when\
+        \ a valid guest session authorized the renewal. It is false otherwise, which\
+        \ also covers the case where nothing was sent because the newest link can\
+        \ still be redeemed."
+      example:
+        withPin: true
+      properties:
+        withPin:
+          description: Whether the renewal email contains a PIN.
+          type: boolean
+      required:
+      - withPin
       type: object
     guestLinkVerifyPinRequest:
       description: Request body for verifying a guest link PIN.

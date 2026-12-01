@@ -102,6 +102,7 @@ docs/GroupApi.md
 docs/GroupsApi.md
 docs/GuestLinkError.md
 docs/GuestLinkRenewRequest.md
+docs/GuestLinkRenewResponse.md
 docs/GuestLinkSessionResponse.md
 docs/GuestLinkVerifyPinRequest.md
 docs/GuestLinkVerifyTokenRequest.md
@@ -234,6 +235,7 @@ model_geohash_definition.go
 model_group.go
 model_guest_link_error.go
 model_guest_link_renew_request.go
+model_guest_link_renew_response.go
 model_guest_link_session_response.go
 model_guest_link_verify_pin_request.go
 model_guest_link_verify_token_request.go

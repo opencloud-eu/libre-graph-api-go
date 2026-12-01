@@ -72,7 +72,7 @@ Other parameters are passed through a pointer to a apiLogoutGuestLinkRequest str
 
 ## RenewGuestLink
 
-> RenewGuestLink(ctx).GuestLinkRenewRequest(guestLinkRenewRequest).Execute()
+> GuestLinkRenewResponse RenewGuestLink(ctx).GuestLinkRenewRequest(guestLinkRenewRequest).Execute()
 
 Renew a guest link
 
@@ -95,11 +95,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.GuestLinksApi.RenewGuestLink(context.Background()).GuestLinkRenewRequest(guestLinkRenewRequest).Execute()
+	resp, r, err := apiClient.GuestLinksApi.RenewGuestLink(context.Background()).GuestLinkRenewRequest(guestLinkRenewRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GuestLinksApi.RenewGuestLink``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `RenewGuestLink`: GuestLinkRenewResponse
+	fmt.Fprintf(os.Stdout, "Response from `GuestLinksApi.RenewGuestLink`: %v\n", resp)
 }
 ```
 
@@ -118,7 +120,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
- (empty response body)
+[**GuestLinkRenewResponse**](GuestLinkRenewResponse.md)
 
 ### Authorization
 
