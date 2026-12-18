@@ -108578,6 +108578,8 @@ components:
             `avg` is not a simple reducer (averages of averages are not
             averages): the backend carries `(sum, count)` internally and
             emits only the final value on the outermost merge.
+
+            A date field supports only `min` and `max`.
           enum:
           - sum
           - min
@@ -109988,6 +109990,7 @@ components:
             '@libre.graph.metric':
               kind: sum
               value: 5.962133916683182
+              valueDateTime: 2000-01-23T04:56:07.000+00:00
           - field: field
             buckets:
             - key: key
@@ -110005,6 +110008,7 @@ components:
             '@libre.graph.metric':
               kind: sum
               value: 5.962133916683182
+              valueDateTime: 2000-01-23T04:56:07.000+00:00
         - hits:
           - hitId: hitId
             rank: 0
@@ -111274,6 +111278,7 @@ components:
             '@libre.graph.metric':
               kind: sum
               value: 5.962133916683182
+              valueDateTime: 2000-01-23T04:56:07.000+00:00
           - field: field
             buckets:
             - key: key
@@ -111291,6 +111296,7 @@ components:
             '@libre.graph.metric':
               kind: sum
               value: 5.962133916683182
+              valueDateTime: 2000-01-23T04:56:07.000+00:00
       properties:
         searchTerms:
           description: Contains the search terms sent in the initial search query.
@@ -112580,6 +112586,7 @@ components:
           '@libre.graph.metric':
             kind: sum
             value: 5.962133916683182
+            valueDateTime: 2000-01-23T04:56:07.000+00:00
         - field: field
           buckets:
           - key: key
@@ -112597,6 +112604,7 @@ components:
           '@libre.graph.metric':
             kind: sum
             value: 5.962133916683182
+            valueDateTime: 2000-01-23T04:56:07.000+00:00
       properties:
         hits:
           description: |
@@ -113299,6 +113307,7 @@ components:
         '@libre.graph.metric':
           kind: sum
           value: 5.962133916683182
+          valueDateTime: 2000-01-23T04:56:07.000+00:00
       properties:
         field:
           description: |
@@ -113322,12 +113331,13 @@ components:
       description: |
         The result of a metric aggregation, the counterpart of `buckets` for
         aggregations requested with a `@libre.graph.metricDefinition`.
-        Absent for terms, range and geohash aggregations. Libregraph
-        extension not
-        present in MS Graph.
+        Absent for terms, range and geohash aggregations. Carries neither
+        `value` nor `valueDateTime` when no match has a value. Libregraph
+        extension not present in MS Graph.
       example:
         kind: sum
         value: 5.962133916683182
+        valueDateTime: 2000-01-23T04:56:07.000+00:00
       properties:
         kind:
           description: |
@@ -113341,9 +113351,17 @@ components:
           - avg
           type: string
         value:
-          description: The scalar result of the metric.
+          description: |
+            The scalar result of the metric. Absent for a date field, see
+            `valueDateTime`.
           format: double
           type: number
+        valueDateTime:
+          description: |
+            The result of the metric on a date field, truncated to
+            milliseconds.
+          format: date-time
+          type: string
       type: object
     searchBucket:
       description: |
@@ -448419,6 +448437,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
             - field: field
               buckets:
               - key: key
@@ -448436,6 +448455,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
           - hits:
             - hitId: hitId
               rank: 0
@@ -449705,6 +449725,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
             - field: field
               buckets:
               - key: key
@@ -449722,6 +449743,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
         - searchTerms:
           - searchTerms
           - searchTerms
@@ -450995,6 +451017,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
             - field: field
               buckets:
               - key: key
@@ -451012,6 +451035,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
           - hits:
             - hitId: hitId
               rank: 0
@@ -452281,6 +452305,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
             - field: field
               buckets:
               - key: key
@@ -452298,6 +452323,7 @@ components:
               '@libre.graph.metric':
                 kind: sum
                 value: 5.962133916683182
+                valueDateTime: 2000-01-23T04:56:07.000+00:00
       properties:
         value:
           description: "A collection of search response objects, one per request."
